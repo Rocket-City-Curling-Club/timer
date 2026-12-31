@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RCCC Draw Timer</title>
+  <link rel="stylesheet" href="/static/css/display.css">
+</head>
+
+<body data-phase="idle">
+  <main>
+    <section id="idle">
+      <img class="idle-logo" src="/assets/rccc_logo_web.png" alt="Rocket City Curling Club">
+
+      <h1>Ready for the next draw</h1>
+
+      <div id="qr-section" hidden>
+        <img class="control-qr" src="/control-qr.png" alt="Scan to open timer controls">
+
+        <p>Scan to start a draw</p>
+        <p>Connect to RCCC Timer Wi-Fi first</p>
+      </div>
+    </section>
+    <section id="draw" hidden>
+      <div id="clock" class="clock"></div>
+      <div id="message" class="message"></div>
+      <div id="pacing">
+        <div id="ends" class="ends" aria-label="Scheduled progress by end"></div>
+        <div id="rocks" class="rocks" aria-label="Expected stones thrown in current end"></div>
+      </div>
+      <img class="corner-logo" src="/assets/rccc_logo_web.png" alt="RCCC">
+      <div id="paused" hidden>PAUSED</div>
+    </section>
+    <div id="connection" role="status">Connecting to timer…</div>
+  </main>
+  <script type="module" src="/static/js/display.js"></script>
+</body>
+
+</html>

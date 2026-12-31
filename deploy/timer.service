@@ -1,0 +1,25 @@
+# Example: replace /opt/rccc-timer, rccc-timer user and writable directory as needed.
+[Unit]
+Description=Rocket City Curling Club Draw Timer
+After=network.target
+
+[Service]
+Type=simple
+User=rccc-timer
+Group=rccc-timer
+WorkingDirectory=/opt/rccc-timer
+Environment=RCCC_TIMER_DATA_DIR=/var/lib/rccc-timer
+EnvironmentFile=/etc/rccc-timer.env
+ExecStart=/opt/rccc-timer/.venv/bin/uvicorn app:create_app --factory --host 0.0.0.0 --port 5006 --workers 1 --no-proxy-headers
+Restart=on-failure
+RestartSec=3
+StateDirectory=rccc-timer
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/rccc-timer
+
+[Install]
+WantedBy=multi-user.target

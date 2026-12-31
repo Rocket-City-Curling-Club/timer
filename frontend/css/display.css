@@ -1,0 +1,176 @@
+* {
+    box-sizing: border-box
+}
+
+[hidden] {
+    display: none !important
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif
+}
+
+body {
+    background: #0a2946;
+    color: white
+}
+
+body[data-phase=normal] {
+    background: #99ff99;
+    color: #000
+}
+
+body[data-phase=warning] {
+    background: #ffff00;
+    color: #000
+}
+
+body[data-phase=final_end],
+body[data-phase=finished] {
+    background: #ff0000;
+    color: #fff
+}
+
+main,
+#draw {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center
+}
+
+#idle {
+    text-align: center;
+    padding: 3vw
+}
+
+.idle-logo {
+    height: 22vh;
+    max-width: 55vw;
+    object-fit: contain;
+}
+
+.control-qr {
+    display: block;
+    width: min(28vh, 30vw);
+    height: auto;
+    margin: 2vh auto;
+    background: white;
+    border-radius: 6px;
+}
+
+#idle h1 {
+    font-size: 5vw;
+    margin: 2vh 0
+}
+
+#idle p {
+    font-size: 2vw;
+    color: #e0e9f3
+}
+
+.clock {
+    font-size: min(23vw, 48vh);
+    line-height: .95;
+    font-weight: 800;
+    letter-spacing: -.035em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap
+}
+
+.message {
+    font-size: min(6.2vw, 12vh);
+    line-height: 1.12;
+    text-align: center;
+    max-width: 92vw;
+    font-weight: 700;
+    text-wrap: balance;
+    margin: 2vh auto
+}
+
+.message:empty {
+    display: none
+}
+
+#pacing {
+    width: min(90vw, 145vh);
+    margin: 4vh auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2vh
+}
+
+.ends {
+    display: grid;
+    gap: .3vw;
+    width: 100%;
+    height: min(12vw, 18vh)
+}
+
+.end {
+    background: linear-gradient(to right, #999 0 var(--fill), white var(--fill) 100%);
+    border: 2px solid black;
+    display: grid;
+    place-items: center;
+    color: black;
+    font-size: min(5vw, 9vh);
+    font-weight: bold
+}
+
+.rocks {
+    display: grid;
+    width: 100%;
+    margin: auto;
+    gap: .2vw;
+    justify-items: center;
+    height: min(15vw, 24vh)
+}
+
+.rocks img {
+    width: 100%;
+    height: 100%;
+    max-height: 11vh;
+    object-fit: contain;
+    min-width: 0;
+    min-height: 0
+}
+
+.corner-logo {
+    position: absolute;
+    right: 2vw;
+    bottom: 2vh;
+    width: min(9vw, 13vh);
+    max-height: 14vh;
+    object-fit: contain
+}
+
+#paused,
+#connection {
+    position: absolute;
+    top: 1.5vh;
+    left: 1.5vw;
+    background: #172b40;
+    color: white;
+    border-radius: 5px;
+    padding: .5em .75em;
+    font-size: clamp(16px, 1.8vw, 32px)
+}
+
+#connection {
+    top: auto;
+    bottom: 2vh;
+    left: 2vw;
+    background: #561d1d
+}
+
+body[data-phase=finished] .message {
+    font-size: min(9vw, 22vh);
+    max-width: 94vw
+}
