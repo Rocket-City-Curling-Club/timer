@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RCCC Timer Control</title>
+  <link rel="stylesheet" href="/static/css/control.css">
+</head>
+
+<body>
+  <main class="shell">
+    <header><img src="/assets/rccc_logo_web.png" alt="RCCC">
+      <div>
+        <h1>Draw timer</h1>
+        <p>Rocket City Curling Club</p>
+      </div><span id="network" class="pill">Connecting</span>
+    </header>
+    <section class="card live">
+      <div class="live-top"><span id="phase">Connecting</span><span id="running-preset"></span></div>
+      <div id="clock">—</div>
+      <p id="message"></p>
+    </section>
+    <section id="login" class="card">
+      <h2>Volunteer access</h2>
+      <p>Enter the club timer access code to start or adjust draws.</p>
+      <form id="login-form"><label for="key">Access code</label><input id="key" type="password"
+          autocomplete="current-password" required><button class="primary" type="submit">Unlock controls</button></form>
+    </section>
+    <section id="controls" hidden>
+      <div id="active-controls" class="card" hidden>
+        <h2>Current draw</h2>
+        <p id="elapsed"></p>
+        <div class="pair"><button id="pause" class="secondary">Pause</button><button id="resume"
+            class="secondary">Resume</button></div>
+        <div class="pair"><button id="minus" class="secondary">−1 minute</button><button id="plus" class="secondary">+1
+            minute</button></div><button id="stop" class="danger">End draw</button>
+      </div>
+      <form id="start-form" class="card">
+        <h2>Prepare next draw</h2>
+        <label for="preset">Draw preset</label><select id="preset"></select>
+        <div class="summary" id="summary"></div>
+        <label for="elapsed_min">Already elapsed (minutes)</label><input id="elapsed_min" type="number" min="0"
+          step="any" required>
+        <details>
+          <summary>Adjust preset settings</summary>
+          <p>Changes apply to this draw only.</p>
+          <div class="pair">
+            <label>Countdown (min)<input id="countdown_min" type="number" min="0.02" step="any" required></label>
+            <label>Maximum (min)<input id="max_min" type="number" min="0.02" step="any" placeholder="No limit"></label>
+            <label>Warning (min)<input id="warning_min" type="number" min="0" step="any" required></label>
+            <label>Minutes per end<input id="min_per_end" type="number" min="0.02" step="any" required></label>
+            <label>Ends<input id="total_ends" type="number" min="1" max="20" required></label>
+            <label>Stones per end<input id="num_stones" type="number" min="2" max="32" step="2" required></label>
+          </div>
+          <label>At countdown zero<input id="zero_message" maxlength="200"></label>
+          <label>At maximum time<input id="max_message" maxlength="200"></label>
+        </details>
+        <button id="start" type="submit" class="primary">Start draw</button>
+      </form>
+      <button id="logout" class="quiet">Lock controls</button>
+    </section>
+    <p id="feedback" role="status" aria-live="polite"></p>
+  </main>
+  <script type="module" src="/static/js/control.js"></script>
+</body>
+
+</html>
